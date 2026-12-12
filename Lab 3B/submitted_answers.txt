@@ -1,0 +1,48 @@
+2. Implemented both the specified example of cooling system problem, which was explained in the task, 
+as well as a similar problem that also has condition engine temperature high but not necessarily coolant level low, 
+but instead a condition of white exhaust smoke. This example was chosen specifically so that a test case with two 
+results that aren't contradicting could be made.
+
+3.
+# Test case B(provided)
+Supplied facts:
+- engine_cranks
+- engine_does_not_start
+- fuel_gauge_low
+
+Running the expert system...
+
+Rule fired: Low fuel
+Diagnosis: low_fuel
+Explanation: The fuel level may be too low.
+
+Final diagnoses: ['low_fuel']
+
+# Test case new rules double result(own)
+Supplied facts:
+- coolant_level_low
+- engine_temperature_high
+- white_exhaust_smoke
+
+Running the expert system...
+
+Rule fired: Cooling system problem
+Diagnosis: cooling_system_problem
+Explanation: The cooling system may be malfunctioning.
+
+Rule fired: Blown Head Gasket
+Diagnosis: blown_head_gasket
+Explanation: The head gasket may have blown.
+
+Final diagnoses: ['cooling_system_problem', 'blown_head_gasket']
+
+4. The set of rules holds individual Dictionarys, these have 4 objects, a name, a set of conditions, a diagnosis and an explanation. 
+We loop through the set of rules, and check whether the set of conditions for each individual rule is a subset of the set of facts. 
+This means in simpler terms that we check for each rule whether all it's conditions are a part of the given set of facts. 
+If this is the case we add the rule's diagnosis into the list of diagnoses.
+
+5. The expert system will give you diagnoses of potential problems based on the facts provided, however most obvious in an example like 
+starter motor problem, one of the conditions is headlights being normal. In a real use case of this problem a user might not know to 
+provide this fact and might only mention engine does not crank as a problem, this would give "No diagnosis could be made from the supplied facts". 
+A better system could identify that there were two possible diagnoses for engine does not crank and could then give a follow up question 
+whether the headlights are dim or normal, in order to find a diagnosis.
