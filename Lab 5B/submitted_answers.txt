@@ -1,0 +1,40 @@
+2.
+		    accuracy	f1 score
+unspecified	0.96666		0.96658
+max depth 1	0.66666		0.55555
+max depth 3	0.96666		0.96658
+
+3.
+How many test samples were classified correctly?
+29 out of 30
+
+What do the accuracy and F1-score tell you about the model?
+Accuracy is a mean value of correct predictions over total test samples. 
+F1 score is a harmonic mean using precision and recall in order to be more accurate, 
+it gives insight into whether the model is accurate equally for all species. 
+Precision accounts for correct assignments over total assignments and recall accounts 
+for correct assignments over total amount of said species.
+
+Why should you not evaluate a model only on the data used to train it?
+Because it would most likely give a better result since the model has already learned 
+patterns from those samples. There is also the risk of a weird similarity among the 
+training samples that isn't common outside that pool of data, which could lead to a 
+problem when used in a real scenario with data from outside the training set.
+
+Which model performs best on the test set?
+The one using max depth 3. The one unspecified from before has the same result but likely 
+a deeper max depth so since they perform equally it could be a waste to go any deeper 
+making the model more complex than necessary.
+
+How does restricting the tree depth affect its performance?
+It gets worse, on account of not allowing it to do as many checks/decisions which strongly 
+limits more complex patterns. For example if it were something simple like identifying 
+positive and negative numbers than only checking whether it is more or less than 0 is enough, 
+but checking if a number is a prime value would need more checks.
+
+Can a more complex model perform worse on test data? Explain your answer.
+Yes overfitting is the act of attributing too many checks, which can result in hyperspecific 
+patterns that almost just check whether or not something matches the actual training sample, 
+this would not always be a good idea since that fits the training data too closely and would 
+therefore more likely fail when getting values outside the training samples range. 
+This means it wouldn't necessarily help after a certain degree and can actually make it worse.
